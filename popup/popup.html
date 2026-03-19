@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400, initial-scale=1.0">
+    <title>PassVault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="logo" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          <circle cx="12" cy="16" r="1"/>
+        </svg>
+        <h1 class="title">PassVault</h1>
+      </div>
+      <div class="header-right" id="headerActions">
+        <button class="icon-btn" id="btnAdd" title="Add Password">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Vault Screen -->
+    <div id="vaultScreen" class="screen">
+      <!-- Search -->
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search passwords...">
+      </div>
+
+      <!-- Current site suggestion -->
+      <div id="currentSiteBanner" class="site-banner" style="display:none;">
+        <span class="site-banner-text">Passwords for: <strong id="currentSiteDomain"></strong></span>
+      </div>
+
+      <!-- Password list -->
+      <div id="passwordList" class="password-list"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#999" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <p>No passwords saved yet</p>
+        <button class="btn secondary" id="btnAddFirst">Add Your First Password</button>
+      </div>
+    </div>
+
+    <!-- Add/Edit Password Screen -->
+    <div id="addScreen" class="screen" style="display:none;">
+      <div class="screen-header">
+        <button class="icon-btn" id="btnBackFromAdd">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2>Add Password</h2>
+      </div>
+      <div class="screen-content">
+        <div class="form-group">
+          <label>Website / Domain</label>
+          <input type="text" id="addDomain" placeholder="e.g. google.com">
+        </div>
+        <div class="form-group">
+          <label>Username / Email</label>
+          <input type="text" id="addUsername" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="addPassword" placeholder="Password">
+            <button class="toggle-pw" data-target="addPassword">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <button class="btn-link" id="btnGenerate">Generate strong password</button>
+        </div>
+        <div class="form-group">
+          <label>Notes (optional)</label>
+          <textarea id="addNotes" placeholder="Additional notes..." rows="2"></textarea>
+        </div>
+        <div id="addError" class="error-msg"></div>
+        <button class="btn primary" id="btnSavePassword">Save Password</button>
+      </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen" style="display:none;">
+      <div class="screen-header">
+        <button class="icon-btn" id="btnBackFromSettings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+      <div class="screen-content">
+        <div class="settings-section">
+          <h3>Data Management</h3>
+          <button class="btn secondary" id="btnExport">Export Passwords (JSON)</button>
+          <button class="btn secondary" id="btnImport">Import Passwords</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;">
+        </div>
+
+        <div class="settings-section danger-zone">
+          <h3>Danger Zone</h3>
+          <button class="btn danger" id="btnResetVault">Delete All Passwords</button>
+        </div>
+
+        <div class="settings-section about">
+          <p class="about-text">PassVault v1.0 — Your passwords are stored locally on this device.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
